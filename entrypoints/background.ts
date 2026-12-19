@@ -1,6 +1,7 @@
 import { ApiError, apiFetch, getBaseUrl, toResponse } from "@/lib/api";
 import { isTrustedCheckoutUrl, type HostedCheckout, type RampQuote } from "@/lib/ramp";
 import { isStepUpCode, maskEmail } from "@/lib/stepUp";
+import { buildApproveUrl } from "@/lib/approveUrl";
 import { flush as flushAnalytics, track } from "@/lib/analytics";
 import {
   NO_LINKED_WALLET_ERROR,
@@ -641,8 +642,7 @@ async function poll(): Promise<void> {
 
 async function openApprovePage(challengeId?: string): Promise<void> {
   const base = await getBaseUrl();
-  const url = challengeId ? `${base}/cards/approve?challenge=${challengeId}` : `${base}/cards/approve`;
-  await browser.tabs.create({ url });
+  await browser.tabs.create({ url: buildApproveUrl(base, challengeId) });
 }
 
 async function declineChallenge(challengeId: string): Promise<void> {
