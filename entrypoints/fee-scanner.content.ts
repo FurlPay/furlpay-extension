@@ -13,9 +13,14 @@ export default defineContentScript({
   matches: ["https://*/*", "http://*/*"],
   runAt: "document_idle",
   main() {
-    if (!CHECKOUT_HINTS.test(location.href) && !CHECKOUT_HINTS.test(document.title)) return;
     // Never show on FurlPay itself.
     if (/(^|\.)furlpay\.com$/.test(location.hostname) || location.hostname === "localhost") return;
+
+    // Localized WooCommerce checkouts can lack English URL and title hints.
+    const hasCheckoutHint = CHECKOUT_HINTS.test(location.href) || CHECKOUT_HINTS.test(document.title);
+    if (!hasCheckoutHint && !document.querySelector("form.checkout.woocommerce-checkout, form.wc-block-checkout__form")) {
+      return;
+    }
 
     browser.storage.local.get("feeScannerDismissed").then(({ feeScannerDismissed }) => {
       const dismissed = (feeScannerDismissed ?? {}) as Record<string, number>;
