@@ -41,6 +41,7 @@ export default defineConfig({
           key: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA50DTaffvHTJ4FYxa34ksVwv56oZ6p4pnCdq4GERUDnU62Jg9LCKPj0D70Dg2MU2cgDizbTOa5LPV+MA2qoRpaZhEvTV0g6kPGPvrQhpWzieeBZB2VIOK547SZAVrRyjeoIzfsSsBvapnUcNEi89JiMFwHXp59lN8kXecO9LbmyFHTR9N2mjyJUNc4QjyAT06tft3CzXbmx5RF7IskrWACQINAqbV3MbJ+V3uDPGLeLQU8Q15X5csu/STT6NI96ZGzaLVXYfgpDcL1uDzP5LYCYMU6R031eCtHSAvxu3BjzD5TkJ0n1Is/gJ7/l062EiZBy/sgrXLzb3Fk9NL8wlXsQIDAQAB",
         }),
     name: "FurlPay — Pay, Book, Invest",
+    default_locale: "en",
     short_name: "FurlPay",
     description:
       "x402 stablecoin payments, biometric card approvals, travel booking and fee savings — directly from your browser.",

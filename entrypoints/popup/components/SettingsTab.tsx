@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
+import { t } from "@/lib/i18n";
 import type { Entitlements, PasskeyList } from "@/lib/types";
 import {
   type SessionState,
@@ -12,6 +13,7 @@ import {
 } from "./shared";
 
 export default function SettingsTab({ session, onSignedOut }: { session: SessionState; onSignedOut: () => void }) {
+  const manifest = browser.runtime.getManifest();
   const [showPasskeys, setShowPasskeys] = useState(false);
   const [showDeveloper, setShowDeveloper] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -24,63 +26,63 @@ export default function SettingsTab({ session, onSignedOut }: { session: Session
           <Icon name="user" size={19} />
         </span>
         <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>{session.name ?? "FurlPay user"}</div>
+          <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>{session.name ?? t("settingsUser")}</div>
           <div style={{ fontSize: "0.7rem", color: "var(--fp-text-muted)", display: "flex", alignItems: "center", gap: 5 }}>
             <span className="status-dot status-dot--on" style={{ width: 5, height: 5 }} />
-            Signed in · {deviceLabel()} · this device
+            {t("settingsSignedIn", deviceLabel())}
           </div>
         </div>
         <button className="btn-ghost" style={{ padding: "6px 12px", fontSize: "0.74rem" }} onClick={() => openSite("/profile")}>
-          Edit
+          {t("settingsEdit")}
         </button>
       </div>
 
       {/* Plan */}
-      <h3 className="section-title">Plan</h3>
+      <h3 className="section-title">{t("settingsPlan")}</h3>
       <PlanPanel />
 
       {/* Security */}
-      <h3 className="section-title">Security</h3>
+      <h3 className="section-title">{t("settingsSecurity")}</h3>
       <div className="glass-panel" style={{ padding: 6, marginBottom: 12 }}>
-        <SettingsTile icon="passkey" label="Passkeys" sub="Manage devices that control your account" onClick={() => setShowPasskeys((s) => !s)} chevron={!showPasskeys} />
+        <SettingsTile icon="passkey" label={t("settingsPasskeys")} sub={t("settingsPasskeysHint")} onClick={() => setShowPasskeys((s) => !s)} chevron={!showPasskeys} />
         {showPasskeys && <PasskeysPanel />}
-        <SettingsTile icon="approve" label="Approvals" sub="Biometric 3DS2 — approvals sign on furlpay.com" onClick={() => openSite("/cards/approve")} chevron />
-        <SettingsTile icon="security" label="Security center" sub="2FA, sessions, trusted devices" onClick={() => openSite("/profile#security")} chevron />
+        <SettingsTile icon="approve" label={t("settingsApprovals")} sub={t("settingsApprovalsHint")} onClick={() => openSite("/cards/approve")} chevron />
+        <SettingsTile icon="security" label={t("settingsSecurityCenter")} sub={t("settingsSecurityCenterHint")} onClick={() => openSite("/profile#security")} chevron />
       </div>
 
       {/* Notifications — why they matter + a real test (G12) */}
-      <h3 className="section-title">Notifications</h3>
+      <h3 className="section-title">{t("settingsNotifications")}</h3>
       <NotificationsPanel />
 
       {/* Preferences */}
-      <h3 className="section-title">Preferences</h3>
+      <h3 className="section-title">{t("settingsPreferences")}</h3>
       <div className="glass-panel" style={{ padding: 6, marginBottom: 12 }}>
-        <StoredToggle icon="bell" storageKey="prefSecurityAlerts" label="Security alerts" sub="Notify on pending card approvals" defaultOn />
-        <StoredToggle icon="invest" storageKey="prefPriceAlerts" label="Price alerts" sub="Notify on large balance moves" />
+        <StoredToggle icon="bell" storageKey="prefSecurityAlerts" label={t("settingsSecurityAlerts")} sub={t("settingsSecurityAlertsHint")} defaultOn />
+        <StoredToggle icon="invest" storageKey="prefPriceAlerts" label={t("settingsPriceAlerts")} sub={t("settingsPriceAlertsHint")} />
         {/* The badge is on screen during every screen share and demo — let the
             user mask it without losing the signed-in indicator. */}
         <StoredToggle
           icon="security"
           storageKey="prefBadgeBalance"
-          label="Balance on toolbar icon"
-          sub="Off shows a dot instead — useful when screen sharing"
+          label={t("settingsToolbarBalance")}
+          sub={t("settingsToolbarBalanceHint")}
           defaultOn
         />
-        <SettingsTile icon="globe" label="Currency & language" sub="USD · English" onClick={() => openSite("/profile")} chevron />
+        <SettingsTile icon="globe" label={t("settingsCurrency")} sub={t("settingsCurrencyValue")} onClick={() => openSite("/profile")} chevron />
       </div>
 
       {/* Developer */}
-      <h3 className="section-title">Developer</h3>
+      <h3 className="section-title">{t("settingsDeveloper")}</h3>
       <div className="glass-panel" style={{ padding: 6, marginBottom: 12 }}>
-        <SettingsTile icon="code" label="x402 inspector" sub="DevTools → FurlPay x402" onClick={() => setShowDeveloper((s) => !s)} chevron={!showDeveloper} />
+        <SettingsTile icon="code" label={t("settingsInspector")} sub={t("settingsInspectorHint")} onClick={() => setShowDeveloper((s) => !s)} chevron={!showDeveloper} />
         {showDeveloper && <DeveloperPanel />}
       </div>
 
       {/* Support */}
-      <h3 className="section-title">Support & legal</h3>
+      <h3 className="section-title">{t("settingsSupport")}</h3>
       <div className="glass-panel" style={{ padding: 6, marginBottom: 14 }}>
-        <SettingsTile icon="help" label="Help center" sub="furlpay.com/support" onClick={() => openSite("/contact")} chevron />
-        <SettingsTile icon="history" label="About FurlPay" sub={`v${browser.runtime.getManifest().version} (MV3) · Terms & privacy`} onClick={() => openSite("/legal/terms")} chevron />
+        <SettingsTile icon="help" label={t("settingsHelp")} sub="furlpay.com/support" onClick={() => openSite("/contact")} chevron />
+        <SettingsTile icon="history" label={t("settingsAbout")} sub={t("settingsVersion", manifest.version, String(manifest.manifest_version))} onClick={() => openSite("/legal/terms")} chevron />
       </div>
 
       <button
@@ -93,18 +95,18 @@ export default function SettingsTab({ session, onSignedOut }: { session: Session
           onSignedOut();
         }}
       >
-        <Icon name="logout" size={15} /> {signingOut ? "Signing out…" : "Sign out"}
+        <Icon name="logout" size={15} /> {signingOut ? t("settingsSigningOut") : t("settingsSignOut")}
       </button>
 
       <div className="trust-strip">
         {[
-          { icon: "passkey" as const, text: "Passkey security" },
-          { icon: "security" as const, text: "No keys stored in browser" },
-          { icon: "check" as const, text: "On-chain verified" },
-          { icon: "approve" as const, text: "TLS 1.3 encrypted" },
-        ].map((t) => (
-          <span key={t.text}>
-            <Icon name={t.icon} size={12} /> {t.text}
+          { icon: "passkey" as const, text: t("settingsPasskeySecurity") },
+          { icon: "security" as const, text: t("settingsNoKeys") },
+          { icon: "check" as const, text: t("settingsVerified") },
+          { icon: "approve" as const, text: t("settingsEncrypted") },
+        ].map((item) => (
+          <span key={item.text}>
+            <Icon name={item.icon} size={12} /> {item.text}
           </span>
         ))}
       </div>
@@ -127,8 +129,8 @@ function NotificationsPanel() {
       await browser.notifications.create("furlpay-test", {
         type: "basic",
         iconUrl: browser.runtime.getURL("/icon128.png"),
-        title: "FurlPay notifications work",
-        message: "This is how a card-approval alert will look.",
+        title: t("settingsTestTitle"),
+        message: t("settingsTestMessage"),
       });
       setTested("sent");
     } catch {
@@ -144,12 +146,11 @@ function NotificationsPanel() {
           <Icon name="bell" size={16} />
         </span>
         <span style={{ fontSize: "0.74rem", color: "var(--fp-text-secondary)", lineHeight: 1.5 }}>
-          Card approvals arrive as system notifications. If your browser or OS mutes them, a
-          3-D Secure request can expire unseen — send a test to make sure delivery works.
+          {t("settingsNotificationHint")}
         </span>
       </div>
       <button className="btn-ghost" style={{ width: "100%", padding: "8px" }} onClick={sendTest}>
-        {tested === "sent" ? "Sent — did you see it?" : tested === "failed" ? "Couldn't send — check browser settings" : "Send test notification"}
+        {tested === "sent" ? t("settingsTestSent") : tested === "failed" ? t("settingsTestFailed") : t("settingsSendTest")}
       </button>
     </div>
   );
@@ -162,14 +163,14 @@ function NotificationsPanel() {
 // feature map comes from /api/user/entitlements — the same source the site
 // uses, so gating never drifts between surfaces.
 
-const FEATURE_LABELS: Record<string, string> = {
-  unlimited_x402: "Unlimited x402 payments",
-  ai_travel_sidebar: "AI travel agent sidebar",
-  fee_scanner: "Merchant fee scanner",
-  cashback_tracker: "Cashback tracker",
-  x402_inspector: "x402 DevTools inspector",
-  api_keys: "API key management",
-};
+const FEATURE_LABELS = {
+  unlimited_x402: "settingsFeaturePayments",
+  ai_travel_sidebar: "settingsFeatureTravel",
+  fee_scanner: "settingsFeatureFees",
+  cashback_tracker: "settingsFeatureCashback",
+  x402_inspector: "settingsFeatureInspector",
+  api_keys: "settingsFeatureApi",
+} as const;
 
 function PlanPanel() {
   const [ent, setEnt] = useState<Entitlements | null>(null);
@@ -186,7 +187,7 @@ function PlanPanel() {
   if (error)
     return (
       <div className="glass-panel" style={{ marginBottom: 12, padding: 12, fontSize: "0.76rem", color: "var(--fp-text-muted)" }}>
-        Plan info unavailable: {error}
+        {t("settingsPlanError", error)}
       </div>
     );
   if (!ent) return <div className="skeleton" style={{ height: 60, borderRadius: 16, marginBottom: 12 }} />;
@@ -202,13 +203,13 @@ function PlanPanel() {
     <div className="glass-panel" style={{ marginBottom: 12, padding: 14 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
         <span style={{ fontWeight: 700, fontSize: "0.88rem" }}>
-          {ent.tier === "Standard" ? "Free plan" : `${ent.tier} plan`}
+          {ent.tier === "Standard" ? t("settingsFreePlan") : t("settingsPaidPlan", ent.tier)}
         </span>
         {ent.tier === "Standard" ? (
-          <span className="pill">Free</span>
+          <span className="pill">{t("settingsFree")}</span>
         ) : (
           <span className="pill pill--accent">
-            <span className="status-dot status-dot--on" style={{ width: 5, height: 5 }} /> Active
+            <span className="status-dot status-dot--on" style={{ width: 5, height: 5 }} /> {t("settingsActive")}
           </span>
         )}
       </div>
@@ -219,7 +220,7 @@ function PlanPanel() {
             <span style={{ color: on ? "var(--fp-accent)" : "var(--fp-text-muted)", display: "flex" }}>
               <Icon name={on ? "check" : "security"} size={13} />
             </span>
-            {label}
+            {t(label)}
             {!on && <span className="pill" style={{ marginLeft: "auto", fontSize: "0.6rem" }}>{key === "x402_inspector" || key === "api_keys" ? "Developer" : "Pro"}</span>}
           </div>
         );
@@ -228,11 +229,11 @@ function PlanPanel() {
         <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
           {ent.tier === "Standard" && (
             <button className="btn-primary" style={{ flex: 1, padding: "8px" }} disabled={busy !== null} onClick={() => upgrade("pro")}>
-              {busy === "pro" ? "Opening…" : "Upgrade to Pro"}
+              {busy === "pro" ? t("settingsOpening") : t("settingsUpgradePro")}
             </button>
           )}
           <button className="btn-ghost" style={{ flex: 1, padding: "8px" }} disabled={busy !== null} onClick={() => upgrade("developer")}>
-            {busy === "developer" ? "Opening…" : "Developer plan"}
+            {busy === "developer" ? t("settingsOpening") : t("settingsDeveloperPlan")}
           </button>
         </div>
       )}
@@ -256,9 +257,9 @@ function DeveloperPanel() {
   return (
     <div style={{ padding: "4px 12px 10px" }}>
       <div style={{ fontSize: "0.7rem", color: "var(--fp-text-muted)", marginBottom: 8 }}>
-        {x402Count} x402 payment-required responses captured. Open DevTools → FurlPay x402 for the inspector.
+        {t("settingsCaptured", String(x402Count))}
       </div>
-      <label style={{ fontSize: "0.68rem", color: "var(--fp-text-secondary)", display: "block", marginBottom: 4 }}>Backend URL</label>
+      <label style={{ fontSize: "0.68rem", color: "var(--fp-text-secondary)", display: "block", marginBottom: 4 }}>{t("settingsBackendUrl")}</label>
       <input
         className="input"
         value={baseUrl}
@@ -267,7 +268,7 @@ function DeveloperPanel() {
           setUrlError(null);
         }}
         spellCheck={false}
-        aria-label="Backend URL"
+        aria-label={t("settingsBackendUrl")}
         aria-invalid={urlError !== null}
         aria-describedby={urlError ? "backend-url-error" : undefined}
       />
@@ -292,7 +293,7 @@ function DeveloperPanel() {
           try {
             await setBaseUrl(baseUrl);
           } catch (e) {
-            setUrlError(e instanceof Error ? e.message : "That backend URL was rejected.");
+            setUrlError(e instanceof Error ? e.message : t("settingsBackendRejected"));
             return;
           }
           setUrlError(null);
@@ -300,7 +301,7 @@ function DeveloperPanel() {
           setTimeout(() => setSaved(false), 1500);
         }}
       >
-        {saved ? "Saved" : "Save"}
+        {saved ? t("settingsSaved") : t("settingsSave")}
       </button>
     </div>
   );
@@ -337,7 +338,7 @@ function PasskeysPanel() {
       {!list && !error && <div className="skeleton" style={{ height: 40, borderRadius: 10, marginBottom: 8 }} />}
       {list?.credentials.length === 0 && (
         <div style={{ fontSize: "0.76rem", color: "var(--fp-text-secondary)", marginBottom: 8 }}>
-          No passkeys registered in this sandbox session yet.
+          {t("settingsNoPasskeys")}
         </div>
       )}
       {list?.credentials.map((pk) => (
@@ -345,7 +346,7 @@ function PasskeysPanel() {
           <div>
             <div style={{ fontWeight: 500, fontSize: "0.82rem" }}>{pk.name}</div>
             <div style={{ fontSize: "0.68rem", color: "var(--fp-text-muted)" }}>
-              Added {relTime(pk.createdAt)} · used {relTime(pk.lastUsedAt)}
+              {t("settingsPasskeyTimes", relTime(pk.createdAt), relTime(pk.lastUsedAt))}
             </div>
           </div>
           <button
@@ -360,12 +361,12 @@ function PasskeysPanel() {
               load();
             }}
           >
-            {busy === pk.id ? "Removing…" : "Remove"}
+            {busy === pk.id ? t("settingsRemoving") : t("settingsRemove")}
           </button>
         </div>
       ))}
       <button className="btn-primary" style={{ width: "100%", marginTop: 8, padding: "9px" }} onClick={() => openSite("/profile#security")}>
-        Add passkey on this device
+        {t("settingsAddPasskey")}
       </button>
     </div>
   );

@@ -1,0 +1,233 @@
+{
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "settingsUser": {
+    "message": "FurlPay उपयोगकर्ता"
+  },
+  "settingsSignedIn": {
+    "message": "साइन इन है · $DEVICE$ · यह डिवाइस",
+    "placeholders": {
+      "device": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsEdit": {
+    "message": "बदलें"
+  },
+  "settingsPlan": {
+    "message": "प्लान"
+  },
+  "settingsSecurity": {
+    "message": "सुरक्षा"
+  },
+  "settingsPasskeys": {
+    "message": "पासकी"
+  },
+  "settingsPasskeysHint": {
+    "message": "अपने खाते को नियंत्रित करने वाले डिवाइस मैनेज करें"
+  },
+  "settingsApprovals": {
+    "message": "मंज़ूरियाँ"
+  },
+  "settingsApprovalsHint": {
+    "message": "बायोमेट्रिक 3DS2 — मंज़ूरियों पर हस्ताक्षर furlpay.com पर होते हैं"
+  },
+  "settingsSecurityCenter": {
+    "message": "सुरक्षा केंद्र"
+  },
+  "settingsSecurityCenterHint": {
+    "message": "2FA, सेशन, भरोसेमंद डिवाइस"
+  },
+  "settingsNotifications": {
+    "message": "सूचनाएँ"
+  },
+  "settingsPreferences": {
+    "message": "पसंद"
+  },
+  "settingsSecurityAlerts": {
+    "message": "सुरक्षा अलर्ट"
+  },
+  "settingsSecurityAlertsHint": {
+    "message": "कार्ड की मंज़ूरी बाकी होने पर सूचित करें"
+  },
+  "settingsPriceAlerts": {
+    "message": "कीमत के अलर्ट"
+  },
+  "settingsPriceAlertsHint": {
+    "message": "बैलेंस में बड़ा बदलाव होने पर सूचित करें"
+  },
+  "settingsToolbarBalance": {
+    "message": "टूलबार आइकन पर बैलेंस"
+  },
+  "settingsToolbarBalanceHint": {
+    "message": "बंद करने पर सिर्फ़ एक बिंदु दिखेगा — स्क्रीन शेयर करते समय उपयोगी"
+  },
+  "settingsCurrency": {
+    "message": "मुद्रा और भाषा"
+  },
+  "settingsCurrencyValue": {
+    "message": "USD · अंग्रेज़ी"
+  },
+  "settingsDeveloper": {
+    "message": "डेवलपर"
+  },
+  "settingsInspector": {
+    "message": "x402 इंस्पेक्टर"
+  },
+  "settingsInspectorHint": {
+    "message": "DevTools → FurlPay x402"
+  },
+  "settingsSupport": {
+    "message": "सहायता और कानूनी जानकारी"
+  },
+  "settingsHelp": {
+    "message": "सहायता केंद्र"
+  },
+  "settingsAbout": {
+    "message": "FurlPay के बारे में"
+  },
+  "settingsVersion": {
+    "message": "v$VERSION$ (MV$MANIFEST$) · शर्तें और निजता",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      },
+      "manifest": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsSigningOut": {
+    "message": "साइन आउट हो रहा है…"
+  },
+  "settingsSignOut": {
+    "message": "साइन आउट करें"
+  },
+  "settingsPasskeySecurity": {
+    "message": "पासकी से सुरक्षा"
+  },
+  "settingsNoKeys": {
+    "message": "ब्राउज़र में कोई कुंजी सेव नहीं है"
+  },
+  "settingsVerified": {
+    "message": "ब्लॉकचेन पर सत्यापित"
+  },
+  "settingsEncrypted": {
+    "message": "TLS 1.3 से एन्क्रिप्टेड"
+  },
+  "settingsTestTitle": {
+    "message": "FurlPay की सूचनाएँ काम कर रही हैं"
+  },
+  "settingsTestMessage": {
+    "message": "कार्ड की मंज़ूरी का अलर्ट ऐसा दिखेगा।"
+  },
+  "settingsNotificationHint": {
+    "message": "कार्ड की मंज़ूरी के अनुरोध सिस्टम की सूचनाओं में आते हैं। अगर आपके ब्राउज़र या सिस्टम ने सूचनाएँ बंद कर रखी हैं, तो 3-D Secure अनुरोध की समय सीमा बिना आपके देखे खत्म हो सकती है। जाँच के लिए एक सूचना भेजें।"
+  },
+  "settingsTestSent": {
+    "message": "भेज दी गई — क्या आपको दिखी?"
+  },
+  "settingsTestFailed": {
+    "message": "भेज नहीं सके — ब्राउज़र की सेटिंग जाँचें"
+  },
+  "settingsSendTest": {
+    "message": "जाँच के लिए सूचना भेजें"
+  },
+  "settingsFeaturePayments": {
+    "message": "असीमित x402 भुगतान"
+  },
+  "settingsFeatureTravel": {
+    "message": "AI ट्रैवल एजेंट साइडबार"
+  },
+  "settingsFeatureFees": {
+    "message": "व्यापारी शुल्क स्कैनर"
+  },
+  "settingsFeatureCashback": {
+    "message": "कैशबैक ट्रैकर"
+  },
+  "settingsFeatureInspector": {
+    "message": "x402 DevTools इंस्पेक्टर"
+  },
+  "settingsFeatureApi": {
+    "message": "API कुंजियों का प्रबंधन"
+  },
+  "settingsPlanError": {
+    "message": "प्लान की जानकारी उपलब्ध नहीं है: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsFreePlan": {
+    "message": "मुफ़्त प्लान"
+  },
+  "settingsPaidPlan": {
+    "message": "$TIER$ प्लान",
+    "placeholders": {
+      "tier": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsFree": {
+    "message": "मुफ़्त"
+  },
+  "settingsActive": {
+    "message": "सक्रिय"
+  },
+  "settingsOpening": {
+    "message": "खुल रहा है…"
+  },
+  "settingsUpgradePro": {
+    "message": "Pro में अपग्रेड करें"
+  },
+  "settingsDeveloperPlan": {
+    "message": "Developer प्लान"
+  },
+  "settingsCaptured": {
+    "message": "भुगतान की माँग वाले x402 जवाबों की संख्या: $COUNT$। इंस्पेक्टर के लिए DevTools → FurlPay x402 खोलें।",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsBackendUrl": {
+    "message": "बैकएंड URL"
+  },
+  "settingsBackendRejected": {
+    "message": "बैकएंड URL अस्वीकार कर दिया गया।"
+  },
+  "settingsSaved": {
+    "message": "सेव हो गया"
+  },
+  "settingsSave": {
+    "message": "सेव करें"
+  },
+  "settingsNoPasskeys": {
+    "message": "इस सैंडबॉक्स सेशन में अभी कोई पासकी रजिस्टर नहीं हुई है।"
+  },
+  "settingsPasskeyTimes": {
+    "message": "जोड़ा गया $ADDED$ · इस्तेमाल किया गया $USED$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "used": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsRemoving": {
+    "message": "हटाया जा रहा है…"
+  },
+  "settingsRemove": {
+    "message": "हटाएँ"
+  },
+  "settingsAddPasskey": {
+    "message": "इस डिवाइस पर पासकी जोड़ें"
+  }
+}
