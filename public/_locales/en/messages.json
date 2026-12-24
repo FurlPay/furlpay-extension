@@ -1,0 +1,233 @@
+{
+  "settings": {
+    "message": "Settings"
+  },
+  "settingsUser": {
+    "message": "FurlPay user"
+  },
+  "settingsSignedIn": {
+    "message": "Signed in · $DEVICE$ · this device",
+    "placeholders": {
+      "device": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsEdit": {
+    "message": "Edit"
+  },
+  "settingsPlan": {
+    "message": "Plan"
+  },
+  "settingsSecurity": {
+    "message": "Security"
+  },
+  "settingsPasskeys": {
+    "message": "Passkeys"
+  },
+  "settingsPasskeysHint": {
+    "message": "Manage devices that control your account"
+  },
+  "settingsApprovals": {
+    "message": "Approvals"
+  },
+  "settingsApprovalsHint": {
+    "message": "Biometric 3DS2 — approvals sign on furlpay.com"
+  },
+  "settingsSecurityCenter": {
+    "message": "Security center"
+  },
+  "settingsSecurityCenterHint": {
+    "message": "2FA, sessions, trusted devices"
+  },
+  "settingsNotifications": {
+    "message": "Notifications"
+  },
+  "settingsPreferences": {
+    "message": "Preferences"
+  },
+  "settingsSecurityAlerts": {
+    "message": "Security alerts"
+  },
+  "settingsSecurityAlertsHint": {
+    "message": "Notify on pending card approvals"
+  },
+  "settingsPriceAlerts": {
+    "message": "Price alerts"
+  },
+  "settingsPriceAlertsHint": {
+    "message": "Notify on large balance moves"
+  },
+  "settingsToolbarBalance": {
+    "message": "Balance on toolbar icon"
+  },
+  "settingsToolbarBalanceHint": {
+    "message": "Off shows a dot instead — useful when screen sharing"
+  },
+  "settingsCurrency": {
+    "message": "Currency & language"
+  },
+  "settingsCurrencyValue": {
+    "message": "USD · English"
+  },
+  "settingsDeveloper": {
+    "message": "Developer"
+  },
+  "settingsInspector": {
+    "message": "x402 inspector"
+  },
+  "settingsInspectorHint": {
+    "message": "DevTools → FurlPay x402"
+  },
+  "settingsSupport": {
+    "message": "Support & legal"
+  },
+  "settingsHelp": {
+    "message": "Help center"
+  },
+  "settingsAbout": {
+    "message": "About FurlPay"
+  },
+  "settingsVersion": {
+    "message": "v$VERSION$ (MV$MANIFEST$) · Terms & privacy",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      },
+      "manifest": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsSigningOut": {
+    "message": "Signing out…"
+  },
+  "settingsSignOut": {
+    "message": "Sign out"
+  },
+  "settingsPasskeySecurity": {
+    "message": "Passkey security"
+  },
+  "settingsNoKeys": {
+    "message": "No keys stored in browser"
+  },
+  "settingsVerified": {
+    "message": "On-chain verified"
+  },
+  "settingsEncrypted": {
+    "message": "TLS 1.3 encrypted"
+  },
+  "settingsTestTitle": {
+    "message": "FurlPay notifications work"
+  },
+  "settingsTestMessage": {
+    "message": "This is how a card-approval alert will look."
+  },
+  "settingsNotificationHint": {
+    "message": "Card approvals arrive as system notifications. If your browser or OS mutes them, a 3-D Secure request can expire unseen — send a test to make sure delivery works."
+  },
+  "settingsTestSent": {
+    "message": "Sent — did you see it?"
+  },
+  "settingsTestFailed": {
+    "message": "Couldn't send — check browser settings"
+  },
+  "settingsSendTest": {
+    "message": "Send test notification"
+  },
+  "settingsFeaturePayments": {
+    "message": "Unlimited x402 payments"
+  },
+  "settingsFeatureTravel": {
+    "message": "AI travel agent sidebar"
+  },
+  "settingsFeatureFees": {
+    "message": "Merchant fee scanner"
+  },
+  "settingsFeatureCashback": {
+    "message": "Cashback tracker"
+  },
+  "settingsFeatureInspector": {
+    "message": "x402 DevTools inspector"
+  },
+  "settingsFeatureApi": {
+    "message": "API key management"
+  },
+  "settingsPlanError": {
+    "message": "Plan info unavailable: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsFreePlan": {
+    "message": "Free plan"
+  },
+  "settingsPaidPlan": {
+    "message": "$TIER$ plan",
+    "placeholders": {
+      "tier": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsFree": {
+    "message": "Free"
+  },
+  "settingsActive": {
+    "message": "Active"
+  },
+  "settingsOpening": {
+    "message": "Opening…"
+  },
+  "settingsUpgradePro": {
+    "message": "Upgrade to Pro"
+  },
+  "settingsDeveloperPlan": {
+    "message": "Developer plan"
+  },
+  "settingsCaptured": {
+    "message": "$COUNT$ x402 payment-required responses captured. Open DevTools → FurlPay x402 for the inspector.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsBackendUrl": {
+    "message": "Backend URL"
+  },
+  "settingsBackendRejected": {
+    "message": "That backend URL was rejected."
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsSave": {
+    "message": "Save"
+  },
+  "settingsNoPasskeys": {
+    "message": "No passkeys registered in this sandbox session yet."
+  },
+  "settingsPasskeyTimes": {
+    "message": "Added $ADDED$ · used $USED$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "used": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsRemoving": {
+    "message": "Removing…"
+  },
+  "settingsRemove": {
+    "message": "Remove"
+  },
+  "settingsAddPasskey": {
+    "message": "Add passkey on this device"
+  }
+}

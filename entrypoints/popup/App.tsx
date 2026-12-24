@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Icon, type IconName, LogoMark, Wordmark } from "@/components/icons";
+import { t } from "@/lib/i18n";
 import type { PendingChallenge } from "@/lib/types";
 import ActivityTab from "./components/ActivityTab";
 import ApprovalsTab from "./components/ApprovalsTab";
@@ -56,7 +57,7 @@ export default function App() {
     { id: "activity", label: "Activity", icon: "activity" },
     { id: "approvals", label: "Approve", icon: "approve", badge: pendingCount },
     { id: "earn", label: "Earn", icon: "earn" },
-    { id: "settings", label: "Settings", icon: "settings" },
+    { id: "settings", label: t("settings"), icon: "settings" },
   ];
 
   const connected = session?.authenticated ?? false;
