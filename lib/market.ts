@@ -247,7 +247,7 @@ export function monogramColor(name: string): string {
 
 export function monogram(name: string): string {
   const [w1 = "", w2 = ""] = name.trim().split(/\s+/);
-  return w1 && w2 ? (w1.charAt(0) + w2.charAt(0)).toUpperCase() : name.slice(0, 2).toUpperCase();
+  return w1 && w2 ? (w1.charAt(0) + w2.charAt(0)).toUpperCase() : w1.slice(0, 2).toUpperCase();
 }
 
 export interface TxStatusMeta {
