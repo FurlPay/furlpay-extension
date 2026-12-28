@@ -30,7 +30,7 @@ vi.stubGlobal("browser", {
   runtime: { getManifest: () => ({ version: "0.0.0-test" }) },
 });
 
-const { normalizeBaseUrl, setBaseUrl, getBaseUrl, InvalidBaseUrlError } = await import("../api");
+const { normalizeBaseUrl, setBaseUrl, getBaseUrl, InvalidBaseUrlError, approvePageUrl } = await import("../api");
 
 beforeEach(() => {
   for (const k of Object.keys(storage)) delete storage[k];
@@ -154,5 +154,17 @@ describe("the allowlist matches the manifest", () => {
     const at = hostPermissions.body.indexOf('"https://api.furlpay.com/*"');
     expect(at).toBeGreaterThan(-1);
     expect(at).toBeLessThan(hostPermissions.gateAt);
+  });
+});
+
+describe("approvePageUrl", () => {
+  it("URL-encodes the challenge id in the approve deep-link", () => {
+    const url = approvePageUrl("https://furlpay.com", "a&b#c=d e");
+    expect(url).toBe("https://furlpay.com/cards/approve?challenge=a%26b%23c%3Dd%20e");
+    expect(new URL(url).searchParams.get("challenge")).toBe("a&b#c=d e");
+  });
+
+  it("omits the query when there is no challenge id", () => {
+    expect(approvePageUrl("https://furlpay.com")).toBe("https://furlpay.com/cards/approve");
   });
 });
