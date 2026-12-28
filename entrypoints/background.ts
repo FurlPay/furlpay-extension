@@ -1,4 +1,4 @@
-import { ApiError, apiFetch, getBaseUrl, toResponse } from "@/lib/api";
+import { ApiError, apiFetch, approvePageUrl, getBaseUrl, toResponse } from "@/lib/api";
 import { isTrustedCheckoutUrl, type HostedCheckout, type RampQuote } from "@/lib/ramp";
 import { isStepUpCode, maskEmail } from "@/lib/stepUp";
 import { flush as flushAnalytics, track } from "@/lib/analytics";
@@ -641,7 +641,7 @@ async function poll(): Promise<void> {
 
 async function openApprovePage(challengeId?: string): Promise<void> {
   const base = await getBaseUrl();
-  const url = challengeId ? `${base}/cards/approve?challenge=${challengeId}` : `${base}/cards/approve`;
+  const url = approvePageUrl(base, challengeId);
   await browser.tabs.create({ url });
 }
 

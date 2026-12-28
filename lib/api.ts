@@ -95,6 +95,13 @@ export async function setBaseUrl(url: string): Promise<void> {
   await browser.storage.local.set({ baseUrl: normalizeBaseUrl(url) });
 }
 
+/** Deep-link to the biometric approval page, with the challenge id encoded. */
+export function approvePageUrl(base: string, challengeId?: string): string {
+  return challengeId
+    ? `${base}/cards/approve?challenge=${encodeURIComponent(challengeId)}`
+    : `${base}/cards/approve`;
+}
+
 export class ApiError extends Error {
   constructor(
     public status: number,
