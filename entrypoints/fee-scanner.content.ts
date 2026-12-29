@@ -4,7 +4,7 @@
 // Heuristics only, read-only, shadow-DOM isolated; never touches page forms.
 // Money math + total-selection logic live in @/lib/fees (unit-tested).
 
-import { type AmountCandidate, CHECKOUT_HINTS, compareFees, extractAmounts, pickTotal } from "@/lib/fees";
+import { type AmountCandidate, compareFees, extractAmounts, isCheckoutPage, pickTotal } from "@/lib/fees";
 
 export default defineContentScript({
   // http(s) only — never chrome://, chrome-extension://, about:, file://
@@ -13,7 +13,7 @@ export default defineContentScript({
   matches: ["https://*/*", "http://*/*"],
   runAt: "document_idle",
   main() {
-    if (!CHECKOUT_HINTS.test(location.href) && !CHECKOUT_HINTS.test(document.title)) return;
+    if (!isCheckoutPage(location.href, document.title)) return;
     // Never show on FurlPay itself.
     if (/(^|\.)furlpay\.com$/.test(location.hostname) || location.hostname === "localhost") return;
 

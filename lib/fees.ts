@@ -3,6 +3,23 @@
 // fee-scanner.content.ts; everything it feeds into lives here.
 
 export const CHECKOUT_HINTS = /checkout|payment|cart|billing|order|book(ing)?/i;
+
+// Known checkout stacks whose URLs may not contain a hint word: Shopify
+// serves /checkouts/..., Stripe hosts checkout.stripe.com, WooCommerce
+// uses /checkout/, PayPal serves /checkoutnow and /webapps/.../checkout.
+// URL and title only; never page form fields.
+const CHECKOUT_PLATFORMS = /(^|\.)checkout\.stripe\.com$/i;
+const CHECKOUT_PATHS = /\/checkouts?\/|\/checkoutnow\b/i;
+
+export function isCheckoutPage(url: string, title: string): boolean {
+  if (CHECKOUT_HINTS.test(url) || CHECKOUT_HINTS.test(title)) return true;
+  try {
+    const parsed = new URL(url);
+    return CHECKOUT_PLATFORMS.test(parsed.hostname) || CHECKOUT_PATHS.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
 export const CARD_FEE_PCT = 0.029;
 export const CARD_FEE_FIXED = 0.3;
 export const FURLPAY_FEE_PCT = 0.005;
