@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHECKOUT_HINTS, compareFees, extractAmounts, pickTotal } from "../fees";
+import { CHECKOUT_HINTS, compareFees, extractAmounts, isCheckoutPage, pickTotal } from "../fees";
 
 describe("compareFees — the money math on the pill", () => {
   it("computes card vs FurlPay fees for a $100 order", () => {
@@ -66,5 +66,24 @@ describe("CHECKOUT_HINTS gate", () => {
     for (const miss of ["https://news.site/article", "Weather today", "About us"]) {
       expect(CHECKOUT_HINTS.test(miss)).toBe(false);
     }
+  });
+});
+
+describe("isCheckoutPage platform patterns", () => {
+  it("matches known checkout stacks even without a hint word", () => {
+    for (const hit of [
+      "https://store.myshopify.com/checkouts/cn/abc123",
+      "https://checkout.stripe.com/c/pay/cs_test_123",
+      "https://shop.example.com/checkout/",
+      "https://www.paypal.com/checkoutnow?token=EC-123",
+    ]) {
+      expect(isCheckoutPage(hit, "")).toBe(true);
+    }
+  });
+
+  it("still matches hint words and rejects ordinary pages", () => {
+    expect(isCheckoutPage("https://shop.com/cart", "")).toBe(true);
+    expect(isCheckoutPage("https://news.site/article", "Weather today")).toBe(false);
+    expect(isCheckoutPage("not a url", "")).toBe(false);
   });
 });
