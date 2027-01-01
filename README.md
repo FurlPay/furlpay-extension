@@ -41,10 +41,11 @@ MV3 extension (Chrome / Edge / Firefox via [WXT](https://wxt.dev) + React + Type
 ## Develop
 
 ```bash
-npm install               # from repo root (workspace)
-cd apps/extension
+npm install               # from repo root
 npm run dev               # live-reload Chrome build
 npm run dev:firefox
+npm run typecheck # type-check the extension
+npm test # run the test suite
 ```
 
 Point the extension at a local backend from **Settings → Backend URL** (`http://localhost:3000`).
